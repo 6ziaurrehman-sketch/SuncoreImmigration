@@ -250,8 +250,8 @@ export default function Header() {
               className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
               aria-label="Latest Immigration News"
             >
-              <Image src="/images/news.png" alt="News" width={14} height={14} className="object-contain" />
-              <span>News</span>
+              <Image src="/images/news.png" alt="News" width={18} height={18} className="object-contain w-[18px] h-[18px]" />
+              <span className="font-medium">News</span>
             </Link>
           </div>
           <a
