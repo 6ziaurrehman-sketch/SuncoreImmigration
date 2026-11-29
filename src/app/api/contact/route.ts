@@ -3,6 +3,8 @@ import { generateSubmissionPdf } from "@/lib/pdfGenerator";
 import { supabase } from "@/lib/supabase";
 import { isValidEmail, isValidName, isValidPhone } from "@/lib/validation";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();

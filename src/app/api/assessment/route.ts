@@ -3,6 +3,8 @@ import { generateSubmissionPdf, PdfSection } from "@/lib/pdfGenerator";
 import { supabase } from "@/lib/supabase";
 import { isValidEmail } from "@/lib/validation";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
     const contentType = req.headers.get("content-type") || "";
