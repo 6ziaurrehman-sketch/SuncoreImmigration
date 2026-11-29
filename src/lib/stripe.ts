@@ -1,0 +1,14 @@
+import Stripe from "stripe";
+
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY || "";
+
+export const stripe = stripeSecretKey
+  ? new Stripe(stripeSecretKey, {
+      apiVersion: "2024-12-18.acacia" as unknown as undefined,
+    })
+  : null;
+
+export const isStripeConfigured = Boolean(
+  process.env.STRIPE_SECRET_KEY &&
+    process.env.STRIPE_SECRET_KEY.startsWith("sk_")
+);

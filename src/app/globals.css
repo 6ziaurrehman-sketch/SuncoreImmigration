@@ -1,0 +1,1306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #d80621;
+  --red2: #a30417;
+  --ink: #1c2230;
+  --bg: #ffffff;
+  --soft: #f7f3f1;
+  --mut: #5d6573;
+  --line: #e8e2df;
+  --card: #ffffff;
+  --h1: #ffffff;
+  --h2: #fde9ea;
+
+  --suncore-red: var(--red);
+  --suncore-red2: var(--red2);
+  --suncore-ink: var(--ink);
+  --suncore-bg: var(--bg);
+  --suncore-soft: var(--soft);
+  --suncore-mut: var(--mut);
+  --suncore-line: var(--line);
+  --suncore-card: var(--card);
+  --suncore-h1: var(--h1);
+  --suncore-h2: var(--h2);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d;
+    --ink: #f3f4f7;
+    --soft: #191d28;
+    --mut: #a5acba;
+    --line: #2a3040;
+    --card: #1a1f2b;
+    --h1: #1a1f2b;
+    --h2: #2a1519;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #12151d;
+  --ink: #f3f4f7;
+  --soft: #191d28;
+  --mut: #a5acba;
+  --line: #2a3040;
+  --card: #1a1f2b;
+  --h1: #1a1f2b;
+  --h2: #2a1519;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: var(--suncore-ink);
+  font-family: var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+  overflow-x: hidden;
+}
+
+/* Base resets & utilities */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Standalone Header Styles to match original demo navigation */
+.suncore-topbar {
+  background: #1c2230;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+  padding: 8px 0;
+}
+
+.suncore-topbar .suncore-w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.suncore-topbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.suncore-topbar a:hover {
+  color: #ffffff;
+}
+
+.suncore-topbar .sep {
+  opacity: 0.35;
+}
+
+.suncore-site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e8e2df;
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.suncore-site-header .suncore-w {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.suncore-site-header .suncore-nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+.suncore-site-header .suncore-nav a {
+  text-decoration: none;
+  color: #1c2230;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.15s;
+  position: relative;
+}
+
+.suncore-site-header .suncore-nav a:hover,
+.suncore-site-header .suncore-nav a.active {
+  color: #d80621;
+}
+
+/* Scoped layout styling */
+#suncore-homepage {
+  font-family: inherit;
+  color: var(--suncore-ink);
+  background-color: var(--suncore-bg);
+  line-height: 1.65;
+  font-size: 16px;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+  margin: 0;
+  padding: 0;
+}
+
+/* Universal Headings & Typography matching demo HTML */
+h1, h2, h3,
+#suncore-homepage h1,
+#suncore-homepage h2,
+#suncore-homepage h3 {
+  line-height: 1.25;
+  margin: 0 0 0.45em;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+#suncore-homepage h1 {
+  font-size: clamp(2.5rem, 6vw, 4.6rem);
+}
+
+#suncore-homepage h2 {
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+}
+
+#suncore-homepage h3 {
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+#suncore-homepage p {
+  margin: 0 0 1em;
+}
+
+/* Container Wrapper */
+.suncore-w,
+.w {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px;
+  width: 100%;
+}
+
+/* Brand Red Accent */
+.suncore-r,
+.r {
+  color: var(--suncore-red);
+}
+
+/* Section Spacing */
+.suncore-s,
+.s {
+  padding: 84px 0;
+  position: relative;
+}
+
+.suncore-alt,
+.alt {
+  background: var(--suncore-soft);
+}
+
+.suncore-ey,
+.ey {
+  display: block;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--suncore-red);
+  margin-bottom: 10px;
+}
+
+.suncore-lead,
+.lead {
+  color: var(--suncore-mut);
+  max-width: 620px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Buttons */
+.suncore-btn,
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: var(--suncore-red);
+  color: #ffffff !important;
+  font-family: inherit;
+  font-weight: 700;
+  padding: 14px 26px;
+  border-radius: 12px;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(216, 6, 33, 0.3);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.suncore-btn:hover,
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--suncore-red2);
+  color: #ffffff !important;
+  box-shadow: 0 14px 30px rgba(216, 6, 33, 0.4);
+}
+
+.suncore-btn:active,
+.btn:active {
+  transform: translateY(0);
+}
+
+.suncore-btn-o,
+.btn.o {
+  background: transparent;
+  color: var(--suncore-ink) !important;
+  border: 1.5px solid var(--suncore-ink);
+  box-shadow: none;
+}
+
+.suncore-btn-o:hover,
+.btn.o:hover {
+  background: var(--suncore-ink);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(28, 34, 48, 0.15);
+}
+
+/* ==========================================================================
+   1. HERO SECTION
+   ========================================================================== */
+.suncore-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--suncore-h1), var(--suncore-h2));
+  padding: 70px 0 0;
+}
+
+.suncore-hg {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.suncore-tag {
+  display: inline-block;
+  background: var(--suncore-soft);
+  border: 1px solid var(--suncore-line);
+  border-radius: 99px;
+  padding: 6px 16px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  margin-bottom: 20px;
+  color: var(--suncore-ink);
+}
+
+.suncore-rot {
+  display: inline-block;
+  color: var(--suncore-red);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  min-width: 1ch;
+  font-weight: 800;
+}
+
+.suncore-rot.suncore-out {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.suncore-hero p.suncore-l {
+  font-size: 1.15rem;
+  color: var(--suncore-mut);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.suncore-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.suncore-chips button {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.84rem;
+  background: var(--suncore-card);
+  color: var(--suncore-ink);
+  border: 1px solid var(--suncore-line);
+  border-radius: 99px;
+  padding: 7px 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  outline: none;
+}
+
+.suncore-chips button:hover {
+  border-color: var(--suncore-ink);
+}
+
+.suncore-chips button.suncore-on {
+  background: var(--suncore-ink);
+  color: #ffffff;
+  border-color: var(--suncore-ink);
+}
+
+.suncore-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+.suncore-bigleaf {
+  width: min(380px, 80vw);
+  justify-self: center;
+  fill: var(--suncore-red);
+  opacity: 0.92;
+  filter: drop-shadow(0 24px 40px rgba(216, 6, 33, 0.3));
+  animation: suncore-leaf-fl 6s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes suncore-leaf-fl {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+/* Floating Flag Badges Animations */
+@keyframes suncore-fl-1 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes suncore-fl-2 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-13px) rotate(-3deg); }
+}
+
+@keyframes suncore-fl-3 {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-9px) scale(1.05); }
+}
+
+@keyframes suncore-fl-4 {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.suncore-flag-float-1 { animation: suncore-fl-1 5.2s ease-in-out infinite; }
+.suncore-flag-float-2 { animation: suncore-fl-2 6.1s ease-in-out infinite 0.5s; }
+.suncore-flag-float-3 { animation: suncore-fl-3 4.9s ease-in-out infinite 1.1s; }
+.suncore-flag-float-4 { animation: suncore-fl-4 5.7s ease-in-out infinite 1.7s; }
+.suncore-flag-float-5 { animation: suncore-fl-1 6.5s ease-in-out infinite 2.2s; }
+.suncore-flag-float-6 { animation: suncore-fl-2 5.3s ease-in-out infinite 1.3s; }
+.suncore-flag-float-7 { animation: suncore-fl-3 5.9s ease-in-out infinite 0.7s; }
+
+
+.suncore-mtn {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: -30px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   2. STATS RIBBON
+   ========================================================================== */
+.suncore-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 34px 0 8px;
+}
+
+.suncore-st {
+  background: var(--suncore-card);
+  border: 1px solid var(--suncore-line);
+  border-radius: 18px;
+  padding: 20px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.suncore-st:hover {
+  border-color: var(--suncore-red);
+}
+
+.suncore-st b {
+  display: block;
+  font-size: 1.5rem;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  color: var(--suncore-ink);
+}
+
+.suncore-st span {
+  color: var(--suncore-mut);
+  font-size: 0.88rem;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   3. GOAL CARDS GRID
+   ========================================================================== */
+.suncore-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.suncore-c,
+.c {
+  background: var(--suncore-card);
+  border: 1px solid var(--suncore-line);
+  border-radius: 20px;
+  padding: 24px;
+  text-decoration: none;
+  display: block;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  color: var(--suncore-ink);
+  font: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.suncore-c:hover,
+.c:hover {
+  transform: translateY(-5px);
+  border-color: var(--suncore-red);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+}
+
+.suncore-c p,
+.c p {
+  color: var(--suncore-mut);
+  margin: 0.3em 0 0.8em;
+  font-size: 0.94rem;
+  line-height: 1.55;
+}
+
+.suncore-c .suncore-go,
+.c .go {
+  font-weight: 800;
+  color: var(--suncore-red);
+  font-size: 0.9rem;
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+
+.suncore-c:hover .suncore-go,
+.c:hover .go {
+  transform: translateX(4px);
+}
+
+.suncore-goal-icon-box {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: var(--suncore-soft);
+  border: 1px solid var(--suncore-line);
+  padding: 8px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.suncore-goal-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.suncore-c:hover .suncore-goal-icon-box {
+  transform: scale(1.06);
+  border-color: rgba(216, 6, 33, 0.3);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   4. ABROAD BANNER
+   ========================================================================== */
+.suncore-abroad {
+  background: linear-gradient(135deg, var(--suncore-red), var(--suncore-red2));
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 44px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.suncore-abroad p {
+  color: #ffe3e5;
+  line-height: 1.6;
+  font-size: 1rem;
+  margin-bottom: 24px;
+}
+
+.suncore-abroad h2 {
+  color: #ffffff;
+}
+
+.suncore-abroad .suncore-btn {
+  background: #ffffff;
+  color: var(--suncore-red) !important;
+  box-shadow: none;
+  margin-top: 24px;
+  display: inline-block;
+}
+
+.suncore-abroad .suncore-btn:hover {
+  background: #f7f0f1;
+  color: var(--suncore-red2) !important;
+}
+
+.suncore-abroad-graphic {
+  font-size: 5rem;
+  text-align: center;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   5. HOW IT WORKS & STEPS
+   ========================================================================== */
+.suncore-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+  margin-top: 34px;
+  counter-reset: suncore-step-counter;
+}
+
+.suncore-sp {
+  counter-increment: suncore-step-counter;
+  background: var(--suncore-card);
+  border: 1px solid var(--suncore-line);
+  border-radius: 18px;
+  padding: 22px;
+  border-top: 4px solid var(--suncore-red);
+}
+
+.suncore-sp::before {
+  content: "0" counter(suncore-step-counter);
+  font-weight: 800;
+  font-size: 1.7rem;
+  color: var(--suncore-red);
+  display: block;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.suncore-sp h3 {
+  margin: 0 0 0.35em;
+  font-size: 1.05rem;
+}
+
+.suncore-sp p {
+  color: var(--suncore-mut);
+  margin: 0.2em 0 0;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+
+/* Pathway Finder Quiz */
+.suncore-quiz {
+  background: var(--suncore-ink);
+  color: #ffffff;
+  border-radius: 26px;
+  padding: 38px;
+  margin-top: 30px;
+}
+
+.suncore-quiz h2 {
+  color: #ffffff;
+  font-size: 1.6rem;
+}
+
+.suncore-quiz p.suncore-quiz-sub {
+  margin: 0;
+  color: #cbd5e1;
+  opacity: 0.85;
+}
+
+.suncore-quiz .suncore-f {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.suncore-quiz select {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  cursor: pointer;
+}
+
+.suncore-quiz select option {
+  background: #1c2230;
+  color: #ffffff;
+}
+
+#suncore-res {
+  margin-top: 14px;
+  font-weight: 700;
+  min-height: 1.5em;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   6. CLIENT REVIEWS
+   ========================================================================== */
+.suncore-qg {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.suncore-q {
+  background: var(--suncore-card);
+  border: 1px solid var(--suncore-line);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.suncore-q p {
+  margin: 0 0 16px;
+  color: var(--suncore-ink);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.suncore-wh {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--suncore-ink);
+}
+
+.suncore-wh small {
+  display: block;
+  color: var(--suncore-mut);
+  font-weight: 500;
+}
+
+.suncore-av {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--suncore-red);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   7. CONSULTANT & FAQ
+   ========================================================================== */
+.suncore-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.suncore-bd {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.suncore-bd span {
+  background: var(--suncore-card);
+  border: 1px solid var(--suncore-line);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--suncore-ink);
+}
+
+/* Native Details Accordion */
+details {
+  border-bottom: 1px solid var(--suncore-line);
+  padding: 16px 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.05rem;
+  color: var(--suncore-ink);
+  outline: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::after {
+  content: "+";
+  color: var(--suncore-red);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+details[open] summary::after {
+  content: "–";
+}
+
+details p {
+  color: var(--suncore-mut);
+  margin: 0.6em 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   8. CALL TO ACTION BANNER
+   ========================================================================== */
+.suncore-cta {
+  background: var(--suncore-red);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 56px 28px;
+  text-align: center;
+}
+
+.suncore-cta h2 {
+  color: #ffffff;
+}
+
+.suncore-cta p {
+  color: #ffe3e5;
+  max-width: 540px;
+  margin: 0 auto 22px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.suncore-cta .suncore-btn {
+  background: #ffffff;
+  color: var(--suncore-red) !important;
+  box-shadow: none;
+}
+
+.suncore-cta .suncore-btn:hover {
+  background: #f7f0f1;
+  color: var(--suncore-red2) !important;
+}
+
+/* ==========================================================================
+   9. FLOATING WHATSAPP
+   ========================================================================== */
+.suncore-wa {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: #25d366;
+  color: #052e16 !important;
+  font-weight: 800;
+  padding: 13px 20px;
+  border-radius: 99px;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  z-index: 9999;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.suncore-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   10. SCROLL REVEAL ANIMATIONS
+   ========================================================================== */
+.suncore-rv {
+  opacity: 1; /* Fallback for immediate visibility / SSR */
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .suncore-rv-ready {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .suncore-rv-ready.suncore-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   UPDATED DEMO STYLES (Page Headers, Filters, Professions, Form)
+   ========================================================================== */
+.ph {
+  background: linear-gradient(180deg, var(--h1), var(--h2));
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--line);
+}
+
+.ph h1 {
+  margin-bottom: 0.2em;
+}
+
+.ph p {
+  color: var(--mut);
+  max-width: 600px;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+.fl {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.fl button {
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.86rem;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fl button:hover {
+  border-color: var(--ink);
+}
+
+.fl button.on {
+  background: var(--red);
+  color: #ffffff;
+  border-color: var(--red);
+  box-shadow: 0 4px 12px rgba(216, 6, 33, 0.25);
+}
+
+.res {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--red);
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 20px;
+}
+
+.res h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.res p {
+  margin: 0 0 8px;
+  color: var(--mut);
+}
+
+.warn {
+  background: var(--h2);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 16px;
+  font-size: 0.92rem;
+  color: var(--ink);
+  border: 1px solid rgba(216, 6, 33, 0.15);
+}
+
+.r2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.bd {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.bd span {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.lead {
+  color: var(--mut);
+  max-width: 620px;
+  font-size: 1.05rem;
+}
+
+form input,
+form textarea,
+.suncore-form input,
+.suncore-form textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus,
+.suncore-form input:focus,
+.suncore-form textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(216, 6, 33, 0.15);
+}
+
+/* ==========================================================================
+   ULTRA-PROFESSIONAL MODERN SELECT DROPDOWNS (SITE-WIDE)
+   ========================================================================== */
+select,
+form select,
+.suncore-form select,
+.suncore-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2.2'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3e%3c/path%3e%3c/svg%3e") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 14px center !important;
+  background-size: 16px 16px !important;
+  padding: 12px 42px 12px 16px !important;
+  border: 1.5px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  font-size: 0.90rem !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+  line-height: 1.5 !important;
+  cursor: pointer !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04) !important;
+}
+
+select:hover,
+form select:hover,
+.suncore-form select:hover,
+.suncore-select:hover {
+  background-color: #fafbfd !important;
+  border-color: #cbd5e1 !important;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.06) !important;
+}
+
+select:focus,
+form select:focus,
+.suncore-form select:focus,
+.suncore-select:focus {
+  background-color: #ffffff !important;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d80621' stroke-width='2.5'%3e%3cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3e%3c/path%3e%3c/svg%3e") !important;
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 4px rgba(216, 6, 33, 0.12), 0 4px 14px 0 rgba(0, 0, 0, 0.06) !important;
+  outline: none !important;
+}
+
+/* Compact selects for country dial codes */
+select.select-compact,
+select[class*="w-28"],
+select[class*="w-24"] {
+  padding-left: 10px !important;
+  padding-right: 26px !important;
+  background-position: right 8px center !important;
+  background-size: 13px 13px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+}
+
+select:disabled,
+form select:disabled,
+.suncore-form select:disabled,
+.suncore-select:disabled {
+  background-color: #f1f5f9 !important;
+  color: #94a3b8 !important;
+  cursor: not-allowed !important;
+  border-color: #e2e8f0 !important;
+  opacity: 0.7 !important;
+}
+
+select option {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.c .k {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ic {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--red);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+}
+
+.v {
+  display: none;
+}
+
+.v.on {
+  display: block;
+}
+
+/* ==========================================================================
+   11. RESPONSIVE DESIGN BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 860px) {
+  .suncore-hg,
+  .suncore-two,
+  .two,
+  .r2,
+  .suncore-abroad {
+    grid-template-columns: 1fr !important;
+  }
+
+  .suncore-hero-visual-stage {
+    margin: 24px auto 0;
+    max-width: 320px !important;
+    transform: scale(0.85);
+  }
+
+  .suncore-bigleaf {
+    width: min(260px, 70vw) !important;
+  }
+
+  .suncore-abroad {
+    padding: 28px !important;
+  }
+
+  .suncore-s {
+    padding: 60px 0 !important;
+  }
+
+  .suncore-hero {
+    padding: 40px 0 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .suncore-rv,
+  .suncore-rv-ready {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Publication Article Rich HTML Content Styling */
+.publication-prose {
+  color: #334155;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.publication-prose h2 {
+  color: #0f172a;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  border-bottom: 2px solid #f1f5f9;
+  padding-bottom: 0.5rem;
+}
+
+.publication-prose h3 {
+  color: #1e293b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.6rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.35;
+}
+
+.publication-prose h4 {
+  color: #1e293b;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.publication-prose p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.publication-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.publication-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 1.35rem;
+}
+
+.publication-prose li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+
+.publication-prose blockquote {
+  border-left: 4px solid var(--red, #d80621);
+  background: #f8fafc;
+  padding: 1.15rem 1.5rem;
+  border-radius: 0 12px 12px 0;
+  margin: 1.5rem 0;
+  font-style: italic;
+  color: #1e293b;
+}
+
+.publication-prose img {
+  border-radius: 14px;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.08);
+  margin: 1.75rem auto;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.publication-prose a {
+  color: var(--red, #d80621);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.publication-prose a:hover {
+  color: var(--red2, #a30417);
+}
+
+.publication-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.publication-prose th,
+.publication-prose td {
+  border: 1px solid #e2e8f0;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.publication-prose th {
+  background-color: #f8fafc;
+  font-weight: 700;
+  color: #0f172a;
+}
+

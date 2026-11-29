@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+  <path d="M0 220V140l140-70 120 60 160-100 150 90 130-60 170 110 150-80 130 70 140-90 150 80V220z" fill="#d80621" opacity=".18"/>
+  <path d="M0 220V170l180-60 140 50 200-90 180 100 170-70 200 90 170-60V220z" fill="#d80621" opacity=".35"/>
+  <path d="M0 220V195l200-40 220 40 240-60 220 50 200-40 160 30V220z" fill="#ffffff"/>
+</svg>
