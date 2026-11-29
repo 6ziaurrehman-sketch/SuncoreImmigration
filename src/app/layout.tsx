@@ -103,6 +103,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={plusJakartaSans.variable}>
       <head>
+        <link rel="preconnect" href="https://rdeiakvbwxuktdbhusqc.supabase.co" />
+        <link rel="dns-prefetch" href="https://rdeiakvbwxuktdbhusqc.supabase.co" />
         <JsonLd />
       </head>
       <body className="antialiased selection:bg-red-600 selection:text-white">

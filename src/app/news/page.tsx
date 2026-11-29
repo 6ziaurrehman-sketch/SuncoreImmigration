@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import PublicationCard from "@/components/PublicationCard";
 import { getPaginatedItems, getAllCategories } from "@/lib/publications";
 
+export const revalidate = 60; // Cache and revalidate every 60 seconds (ISR)
+
 export const metadata: Metadata = {
   title: "Latest Canadian Immigration News & IRCC Updates | Suncore Immigration",
   description:

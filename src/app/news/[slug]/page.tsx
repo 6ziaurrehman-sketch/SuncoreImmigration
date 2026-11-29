@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { getItemBySlug, getRecentItems } from "@/lib/publications";
 import PublicationCard from "@/components/PublicationCard";
 
+export const revalidate = 60; // Cache and revalidate every 60 seconds (ISR)
+
 interface NewsDetailProps {
   params: Promise<{ slug: string }>;
 }
@@ -114,6 +116,8 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
                   src={article.image_url}
                   alt={article.title}
                   className="w-full h-full object-cover"
+                  loading="eager"
+                  decoding="async"
                 />
               </div>
             )}

@@ -27,6 +27,7 @@ export default function PublicationCard({ item, type }: PublicationCardProps) {
             alt={item.title}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="flex flex-col items-center justify-center h-full text-slate-400 bg-gradient-to-br from-slate-50 to-slate-100 p-4 text-center">

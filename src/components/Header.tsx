@@ -244,6 +244,15 @@ export default function Header() {
               <Image src="/images/email.png" alt="Email" width={14} height={14} className="object-contain" />
               <span>info@suncoreimmigration.com</span>
             </a>
+            <span className="opacity-30" aria-hidden="true">|</span>
+            <Link
+              href="/news"
+              className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              aria-label="Latest Immigration News"
+            >
+              <Image src="/images/news.png" alt="News" width={14} height={14} className="object-contain" />
+              <span>News</span>
+            </Link>
           </div>
           <a
             href="https://api.whatsapp.com/send?phone=15873062066"
